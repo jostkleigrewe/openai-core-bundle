@@ -3,8 +3,6 @@
 declare(strict_types=1);
 
 namespace Jostkleigrewe\OpenAiCoreBundle\Dto\Client;
-use Symfony\Component\Serializer\Annotation;
-
 
 /**
  * Creates a completion for the provided prompt and parameters.
@@ -30,7 +28,6 @@ class CompletionsV1Request
      * ID of the model to use for completion.
      *
      * @var string $model
-     * @Annotation\SerializedName("model")
      *
      * @link https://platform.openai.com/docs/models/overview
      */
@@ -41,7 +38,6 @@ class CompletionsV1Request
      * encoded as a string, array of strings, array of tokens, or array of token arrays.
      *
      * @var string[]|string $prompt
-     * @Annotation\SerializedName("prompt")
      */
     public array|string $prompt;
 
@@ -54,7 +50,6 @@ class CompletionsV1Request
      * Use carefully and ensure that you have reasonable settings for max_tokens and stop.
      *
      * @var int|null $best_of
-     * @Annotation\SerializedName("best_of")
      */
     public ?int $best_of = null;
 
@@ -62,7 +57,6 @@ class CompletionsV1Request
      * Echo back the prompt in addition to the completion
      *
      * @var bool|null $echo
-     * @Annotation\SerializedName("echo")
      */
     public ?bool $echo = null;
 
@@ -71,7 +65,6 @@ class CompletionsV1Request
      * in the text so far, decreasing the model's likelihood to repeat the same line verbatim.
      *
      * @var float|null $frequency_penalty
-     * @Annotation\SerializedName("frequency_penalty")
      *
      * @link https://platform.openai.com/docs/guides/gpt/parameter-details#frequency-penalty
      */
@@ -81,7 +74,6 @@ class CompletionsV1Request
      * Modify the likelihood of specified tokens appearing in the completion.
      *
      * @var array<string, string>|null $logit_bias
-     * @Annotation\SerializedName("logit_bias")
      */
     public ?array $logit_bias = null;
 
@@ -94,7 +86,6 @@ class CompletionsV1Request
      * The maximum value for logprobs is 5.
      *
      * @var int|null $logprobs
-     * @Annotation\SerializedName("logprobs")
      */
     public ?int $logprobs = null;
 
@@ -103,7 +94,6 @@ class CompletionsV1Request
      * Defaults to 16
      *
      * @var int|null $max_tokens
-     * @Annotation\SerializedName("max_tokens")
      */
     public ?int $max_tokens = null;
 
@@ -112,7 +102,6 @@ class CompletionsV1Request
      * Defaults to 1
      *
      * @var int|null $n
-     * @Annotation\SerializedName("n")
      */
     public ?int $n = null;
 
@@ -122,7 +111,6 @@ class CompletionsV1Request
      * Defaults to 0
      *
      * @var float|null $presence_penalty
-     * @Annotation\SerializedName("presence_penalty")
      *
      * @link https://platform.openai.com/docs/guides/gpt/parameter-details#presence-penalty
      */
@@ -133,7 +121,6 @@ class CompletionsV1Request
      * The returned text will not contain the stop sequence.
      *
      * @var array<string>|null $stop
-     * @Annotation\SerializedName("stop")
      */
     public ?array $stop = null;
 
@@ -143,7 +130,6 @@ class CompletionsV1Request
      * data: [DONE] message.
      *
      * @var bool|null $stream
-     * @Annotation\SerializedName("stream")
      */
     public ?bool $stream = null;
 
@@ -151,7 +137,6 @@ class CompletionsV1Request
      * The suffix that comes after a completion of inserted text.
      *
      * @var string|null $suffix
-     * @Annotation\SerializedName("suffix")
      */
     public ?string $suffix = null;
 
@@ -163,7 +148,6 @@ class CompletionsV1Request
      * We generally recommend altering this or top_p but not both.
      *
      * @var float|null $temperature
-     * @Annotation\SerializedName("temperature")
      */
     public ?float $temperature = null;
 
@@ -176,7 +160,6 @@ class CompletionsV1Request
      * We generally recommend altering this or temperature but not both.
      *
      * @var float|null $top_p
-     * @Annotation\SerializedName("top_p")
      */
     public ?float $top_p = null;
 
@@ -184,7 +167,6 @@ class CompletionsV1Request
      * A unique identifier representing your end-user, which can help OpenAI to monitor and detect abuse.
      *
      * @var string|null $user
-     * @Annotation\SerializedName("user")
      *
      * @link https://platform.openai.com/docs/guides/safety-best-practices/end-user-ids
      */

@@ -5,8 +5,6 @@ declare(strict_types=1);
 namespace Jostkleigrewe\OpenAiCoreBundle\Dto\Client;
 use Jostkleigrewe\OpenAiCoreBundle\Dto\Client\Core\FunctionItem;
 use Jostkleigrewe\OpenAiCoreBundle\Dto\Client\Core\Message;
-use Symfony\Component\Serializer\Annotation;
-
 
 /**
  * Creates a model response for the given chat conversation.
@@ -27,7 +25,6 @@ class ChatCompletionsV1Request
      * A list of messages comprising the conversation so far.
      *
      * @var Message[] $messages
-     * @Annotation\SerializedName("messages")
      */
     public array $messages;
 
@@ -35,7 +32,6 @@ class ChatCompletionsV1Request
      * ID of the model to use for completion.
      *
      * @var string $model
-     * @Annotation\SerializedName("model")
      *
      * @link https://platform.openai.com/docs/models/overview
      */
@@ -47,7 +43,6 @@ class ChatCompletionsV1Request
      * Defaults to 0
      *
      * @var float|null $frequency_penalty
-     * @Annotation\SerializedName("frequency_penalty")
      *
      * @link https://platform.openai.com/docs/guides/gpt/parameter-details#frequency-penalty
      */
@@ -61,7 +56,6 @@ class ChatCompletionsV1Request
      * when no functions are present. "auto" is the default if functions are present.
      *
      * @var ?string $function_call
-     * @Annotation\SerializedName("function_call")
      */
     public ?string $function_call;
 
@@ -69,7 +63,6 @@ class ChatCompletionsV1Request
      * A list of functions the model may generate JSON inputs for.
      *
      * @var FunctionItem[]|null $functions
-     * @Annotation\SerializedName("functions")
      */
     public ?array $functions;
 
@@ -77,7 +70,6 @@ class ChatCompletionsV1Request
      * Modify the likelihood of specified tokens appearing in the completion.
      *
      * @var array<string, string>|null $logit_bias
-     * @Annotation\SerializedName("logit_bias")
      */
     public ?array $logit_bias = null;
 
@@ -86,7 +78,6 @@ class ChatCompletionsV1Request
      * Defaults to infinitiv
      *
      * @var int|null $max_tokens
-     * @Annotation\SerializedName("max_tokens")
      */
     public ?int $max_tokens = null;
 
@@ -95,7 +86,6 @@ class ChatCompletionsV1Request
      * Defaults to 1
      *
      * @var int|null $n
-     * @Annotation\SerializedName("n")
      */
     public ?int $n = null;
 
@@ -105,7 +95,6 @@ class ChatCompletionsV1Request
      * Defaults to 0
      *
      * @var float|null $presence_penalty
-     * @Annotation\SerializedName("presence_penalty")
      *
      * @link https://platform.openai.com/docs/guides/gpt/parameter-details#presence-penalty
      */
@@ -115,7 +104,6 @@ class ChatCompletionsV1Request
      * Up to 4 sequences where the API will stop generating further tokens,
      *
      * @var array<string>|null $stop
-     * @Annotation\SerializedName("stop")
      */
     public ?array $stop = null;
 
@@ -125,7 +113,6 @@ class ChatCompletionsV1Request
      * a data: [DONE] message. Defaults to false
      *
      * @var bool|null $stream
-     * @Annotation\SerializedName("stream")
      */
     public ?bool $stream = null;
 
@@ -137,7 +124,6 @@ class ChatCompletionsV1Request
      * We generally recommend altering this or top_p but not both.
      *
      * @var float|null $temperature
-     * @Annotation\SerializedName("temperature")
      */
     public ?float $temperature = null;
 
@@ -150,7 +136,6 @@ class ChatCompletionsV1Request
      * We generally recommend altering this or temperature but not both.
      *
      * @var float|null $top_p
-     * @Annotation\SerializedName("top_p")
      */
     public ?float $top_p = null;
 
@@ -158,7 +143,6 @@ class ChatCompletionsV1Request
      * A unique identifier representing your end-user, which can help OpenAI to monitor and detect abuse.
      *
      * @var string|null $user
-     * @Annotation\SerializedName("user")
      *
      * @link https://platform.openai.com/docs/guides/safety-best-practices/end-user-ids
      */

@@ -9,6 +9,7 @@ use Jostkleigrewe\OpenAiCoreBundle\Dto\Client\CompletionsV1Response;
 use Jostkleigrewe\OpenAiCoreBundle\Dto\Client\ImagesGenerationsV1Request;
 use Jostkleigrewe\OpenAiCoreBundle\Dto\Client\ImagesGenerationsV1Response;
 use Jostkleigrewe\OpenAiCoreBundle\Serializer\OpenAiSerializer;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\Serializer\Normalizer\AbstractObjectNormalizer;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Symfony\Contracts\HttpClient\Exception as HttpClientException;
@@ -17,6 +18,7 @@ class OpenAiService
 {
     public function __construct(
         private readonly string                  $apikey,
+        #[Target('open_ai_client')]
         private readonly HttpClientInterface     $openAiClient,
         private readonly OpenAiSerializerService $serializerService,
     ) {
