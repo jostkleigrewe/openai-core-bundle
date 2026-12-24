@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace Jostkleigrewe\OpenAiCoreBundle\Dto\Client;
 
-use Symfony\Component\Serializer\Annotation;
-
-
 /**
  * Creates an image given a prompt.
  *
@@ -27,7 +24,6 @@ class ImagesGenerationsV1Request
      * A text description of the desired image(s). The maximum length is 1000 characters.
      *
      * @var string $prompt
-     * @Annotation\SerializedName("prompt")
      */
     public string $prompt;
 
@@ -36,7 +32,6 @@ class ImagesGenerationsV1Request
      * Defaults to 1.
      *
      * @var int|null $n
-     * @Annotation\SerializedName("n")
      */
     public ?int $n = null;
 
@@ -45,7 +40,6 @@ class ImagesGenerationsV1Request
      * Defaults to url.
      *
      * @var ?string $response_format
-     * @Annotation\SerializedName("response_format")
      */
     public ?string $response_format;
 
@@ -54,7 +48,6 @@ class ImagesGenerationsV1Request
      * Defaults to 1024x1024
      *
      * @var ?string $size
-     * @Annotation\SerializedName("size")
      */
     public ?string $size;
 
@@ -62,7 +55,6 @@ class ImagesGenerationsV1Request
      * A unique identifier representing your end-user, which can help OpenAI to monitor and detect abuse.
      *
      * @var string|null $user
-     * @Annotation\SerializedName("user")
      *
      * @link https://platform.openai.com/docs/guides/safety-best-practices/end-user-ids
      */

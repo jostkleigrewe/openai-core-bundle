@@ -5,9 +5,9 @@ namespace Jostkleigrewe\OpenAiCoreBundle\DependencyInjection;
 
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\DependencyInjection\Extension\Extension;
 use Symfony\Component\DependencyInjection\Extension\ExtensionInterface;
-use Symfony\Component\DependencyInjection\Loader\XmlFileLoader;
-use Symfony\Component\HttpKernel\DependencyInjection\Extension;
+use Symfony\Component\DependencyInjection\Loader\YamlFileLoader;
 
 /**
  * Class Jostkleigrewe
@@ -26,7 +26,7 @@ class JostkleigreweOpenAiCoreExtension extends Extension implements ExtensionInt
      * @param  ContainerBuilder $container
      * @throws \Exception
      */
-    public function load(array $configs, ContainerBuilder $container)
+    public function load(array $configs, ContainerBuilder $container): void
     {
         $configuration = new Configuration();
 
@@ -37,9 +37,9 @@ class JostkleigreweOpenAiCoreExtension extends Extension implements ExtensionInt
         }
 
         $locator = new FileLocator(__DIR__ . '/../../config/');
-        $loader  = new XmlFileLoader($container, $locator);
+        $loader  = new YamlFileLoader($container, $locator);
 
-        $loader->load('services.xml');
+        $loader->load('services.yaml');
     }
 
     /**

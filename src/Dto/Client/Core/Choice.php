@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace Jostkleigrewe\OpenAiCoreBundle\Dto\Client\Core;
 
-use Symfony\Component\Serializer\Annotation;
-
 /**
  * @link https://platform.openai.com/docs/api-reference/completions/object
  */
@@ -20,7 +18,6 @@ class Choice
      * The reason the model stopped generating tokens
      *
      * @var string $finish_reason
-     * @Annotation\SerializedName("finish_reason")
      */
     public string $finish_reason;
 
@@ -28,7 +25,6 @@ class Choice
      * Index of the answer (starting with 0)
      *
      * @var int $index
-     * @Annotation\SerializedName("index")
      */
     public int $index;
 
@@ -36,7 +32,6 @@ class Choice
      * Generated text
      *
      * @var Message $message
-     * @Annotation\SerializedName("message")
      */
     public Message $message;
 

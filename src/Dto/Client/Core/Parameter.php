@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace Jostkleigrewe\OpenAiCoreBundle\Dto\Client\Core;
 
-use Symfony\Component\Serializer\Annotation;
-
 /**
  * @link https://platform.openai.com/docs/api-reference/completions/create
  */
@@ -19,7 +17,6 @@ class Parameter
      * used by the model to choose when and how to call the function.
      *
      * @var string $type
-     * @Annotation\SerializedName("type")
      */
     public string $type;
 
@@ -28,7 +25,6 @@ class Parameter
      * or contain underscores and dashes, with a maximum length of 64.
      *
      * @var array<string, object> $properties
-     * @Annotation\SerializedName("properties")
      */
     public array $properties;
 

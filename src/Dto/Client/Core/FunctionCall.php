@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace Jostkleigrewe\OpenAiCoreBundle\Dto\Client\Core;
 
-use Symfony\Component\Serializer\Annotation;
-
 /**
  * @link https://platform.openai.com/docs/api-reference/completions/create
  */
@@ -18,7 +16,6 @@ class FunctionCall
      * your function.
      *
      * @var string $arguments
-     * @Annotation\SerializedName("arguments")
      */
     public string $arguments;
 
@@ -26,7 +23,6 @@ class FunctionCall
      * The name of the function to call.
      *
      * @var string $name
-     * @Annotation\SerializedName("name")
      */
     public string $name;
 

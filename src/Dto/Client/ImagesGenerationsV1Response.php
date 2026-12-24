@@ -9,7 +9,6 @@ use Doctrine\Common\Collections\Collection;
 use Jostkleigrewe\OpenAiCoreBundle\Dto\Client\Core\Choice;
 use Jostkleigrewe\OpenAiCoreBundle\Dto\Client\Core\Image;
 use Jostkleigrewe\OpenAiCoreBundle\Dto\Client\Core\Usage;
-use Symfony\Component\Serializer\Annotation;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
@@ -26,7 +25,6 @@ class ImagesGenerationsV1Response
      * The Unix timestamp (in seconds) of when the completion was created.
      *
      * @var int $created
-     * @Annotation\SerializedName("created")
      */
     public readonly int $created;
 
@@ -34,7 +32,6 @@ class ImagesGenerationsV1Response
      * The list of completion choices the model generated for the input prompt.
      *
      * @var Collection<Image> $data
-     * @Annotation\SerializedName("choices")
      */
     public Collection $data;
 

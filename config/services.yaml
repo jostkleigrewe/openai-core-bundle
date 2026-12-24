@@ -1,0 +1,14 @@
+services:
+    Jostkleigrewe\OpenAiCoreBundle\Service\OpenAiService:
+        public: true
+        autowire: true
+        arguments:
+            $apikey: '%jostkleigrewe_open_ai_core.apikey%'
+
+    Jostkleigrewe\OpenAiCoreBundle\Service\OpenAiSerializerService:
+        public: true
+        autowire: true
+
+    Jostkleigrewe\OpenAiCoreBundle\Serializer\OpenAiSerializer:
+        public: true
+        autowire: true
